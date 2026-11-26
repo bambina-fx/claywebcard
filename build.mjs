@@ -1,6 +1,6 @@
-// Gabungkan src/ menjadi satu file public/_worker.js
+// Gabungkan src/ menjadi satu file public/_worker.js  →  node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 const icons = readFileSync('src/icons.mjs', 'utf8').replace('export const ICONS', 'const ICONS');
-const worker = readFileSync('src/worker.mjs', 'utf8');
-writeFileSync('public/_worker.js', worker.replace('/* ---------------- util ---------------- */', icons + '\n/* ---------------- util ---------------- */'));
-console.log('public/_worker.js dibuat');
+const out = [readFileSync('src/util.mjs', 'utf8'), icons, readFileSync('src/app.mjs', 'utf8')].join('\n');
+writeFileSync('public/_worker.js', out);
+console.log('public/_worker.js dibuat (' + out.length + ' byte)');

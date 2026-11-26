@@ -46,11 +46,33 @@ Setiap kali file di GitHub diubah, Cloudflare otomatis deploy ulang.
 ### Alternatif: Wrangler CLI (untuk yang terbiasa terminal)
 ```bash
 npx wrangler login
-npx wrangler d1 create claywebcard      # ganti nama wrangler.toml.contoh -> wrangler.toml, isi database_id
+npx wrangler d1 create claywebcard      # salin database_id ke wrangler.toml
 npx wrangler pages deploy public --project-name claywebcard
 ```
 
 ---
+
+## Paket (versi 2)
+| | Reguler | Premium | Bisnis |
+|---|---|---|---|
+| Harga per 3 bulan | Rp99.000 (coret Rp120.000) | Rp119.000 (coret Rp140.000) | Hubungi admin (WA) |
+| Template kartu | 5 | 15 | 15 + warna brand & logo |
+| Pengalaman / project / sosmed | maks. 3 / 3 / 4 | tanpa batas | tanpa batas |
+| Galeri foto & video YouTube | – | ✓ | ✓ |
+| Statistik & tukar kontak | – | ✓ | ✓ + ekspor CSV |
+| Badge terverifikasi, tanpa iklan | – | ✓ | ✓ |
+| Kartu fisik PVC gratis | – | ✓ | ✓ |
+
+- Harga, harga coret, nomor WA admin & WA paket Bisnis diatur di **Admin → Pengaturan**.
+- Masa aktif 3 bulan. Saat habis, kartu otomatis tidak tampil publik sampai diperpanjang.
+- Upgrade Reguler → Premium cukup bayar selisih; tanggal habis tetap sama.
+- Paket Bisnis diaktifkan admin di **Admin → Member** (pilih paket, tanggal aktif, atau tombol +3 bln).
+- Permintaan kartu PVC masuk ke **Admin → Kartu PVC** (status, no. resi, tombol cetak desain ukuran asli).
+- Kartu fisik berbahan PVC 85,6 × 54 mm dengan QR tercetak — **bukan NFC**. Kartu nama landscape 90 × 55 mm.
+
+### Update dari versi 1
+Upload ulang semua file ke GitHub (timpa file lama). Database otomatis ditambah kolom/tabel baru saat situs dibuka — data lama tetap aman.
+Member Premium lama tetap aktif **tanpa batas waktu**; atur tanggal habisnya di Admin → Member bila perlu.
 
 ## Alamat halaman
 | Halaman | URL |
@@ -59,12 +81,13 @@ npx wrangler pages deploy public --project-name claywebcard
 | WebCard (QR) | `/u/username/webcard` |
 | Kartu nama | `/u/username/kartu` |
 | Simpan kontak (vCard) | `/u/username/vcf` |
+| Ekspor kontak (Bisnis) | `/dashboard/leads.csv` |
 | Daftar / Masuk | `/register`, `/login` |
 | Dashboard / Edit profil | `/dashboard`, `/edit` |
 | Panel admin | `/admin` |
 
 ## Alur bisnis
-1. Klien daftar → isi profil → bayar Paket PREMIUM Rp149.000 → klik **"Saya sudah bayar"**.
+1. Klien daftar → isi profil → bayar paket Reguler/Premium → klik **"Saya sudah bayar"**.
 2. Admin buka **Admin → Pesanan** → **Lunas & Aktifkan**.
 3. Portofolio, WebCard, dan Kartu Nama klien langsung bisa diakses publik.
 
@@ -76,9 +99,9 @@ public/            ← folder yang di-deploy (Build output directory)
   _worker.js       kode server (dibuat dari src/ lewat: node build.mjs)
   _routes.json     aset statis dilayani langsung tanpa worker
   assets/          CSS, JS, font, logo & favicon
-src/worker.mjs     kode sumber server (edit di sini, lalu jalankan node build.mjs)
+src/util.mjs, src/app.mjs  kode sumber server (edit di sini, lalu jalankan node build.mjs)
 src/icons.mjs      ikon
-wrangler.toml.contoh   konfigurasi untuk Wrangler CLI (opsional)
+wrangler.toml      konfigurasi untuk Wrangler CLI (opsional)
 ```
 
 ## Catatan teknis

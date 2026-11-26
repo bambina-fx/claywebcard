@@ -1,0 +1,9 @@
+# Hanya dipakai jika deploy lewat Wrangler CLI (opsional).
+name = "claywebcard"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "claywebcard"
+database_id = "GANTI_DENGAN_ID_DATABASE_ANDA"

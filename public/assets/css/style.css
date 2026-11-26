@@ -276,8 +276,15 @@ a.info:hover{border-color:var(--gold);color:var(--ivory)}
   box-shadow:0 40px 90px -35px rgba(0,0,0,.95),0 0 0 1px var(--t-line) inset}
 .wc-face::before{content:"";position:absolute;inset:4.2cqw;border:1px solid var(--t-line);border-radius:2cqw;pointer-events:none}
 .wc-face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background:var(--t-tex)}
-.wc-face>*{position:relative;z-index:1}
-.wc-back{transform:rotateY(180deg)}
+.wc-face>*{position:relative;z-index:1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.wc-front{transform:rotateY(0deg) translateZ(1px)}
+.wc-back{transform:rotateY(180deg) translateZ(1px)}
+/* Safari iOS: sembunyikan sisi yang tidak menghadap layar tepat di tengah putaran */
+.wc-front{visibility:visible;transition:visibility 0s linear .38s}
+.wc-back{visibility:hidden;transition:visibility 0s linear .38s}
+.wc.flipped .wc-front{visibility:hidden}
+.wc.flipped .wc-back{visibility:visible}
+@media (prefers-reduced-motion:reduce){.wc-front,.wc-back{transition:none}}
 .wc-front{display:flex;flex-direction:column;justify-content:space-between;padding:9cqw 9cqw 8.5cqw}
 .wc-top{display:flex;justify-content:space-between;align-items:center}
 .wc-brand{font-family:var(--serif);font-size:3.1cqw;letter-spacing:.42em;color:var(--t-acc)}
@@ -374,6 +381,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .wc-inner{transform:none!important;height:auto}
   .wc-face{position:relative;width:85.6mm;height:54mm;margin-bottom:8mm;box-shadow:0 0 0 .2mm #999!important;break-inside:avoid}
   .wc-back{transform:none}
+  .wc-front,.wc-back{visibility:visible!important}
   .nc-wrap{width:90mm}
   .nc{box-shadow:0 0 0 .2mm #999!important}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
